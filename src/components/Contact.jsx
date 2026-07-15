@@ -63,8 +63,8 @@ export default function Contact() {
           Go hear them.
         </h2>
         <p className="contact-reveal mt-5 max-w-md text-base font-light text-mist opacity-0 md:text-lg">
-          Open the garage for full dossiers, exhaust notes, and flyby clips.
-          This is a showcase — look around, turn it up, have fun.
+          Open the garage for dossiers and sound clips, or walk the era timeline
+          from Murciélago to Revuelto. Pure showcase — look around, have fun.
         </p>
         <div className="contact-reveal mt-10 flex flex-wrap gap-4 opacity-0">
           <Magnetic>
@@ -92,12 +92,12 @@ export default function Contact() {
             </Link>
           </Magnetic>
           <Magnetic>
-            <a
-              href="#collection"
+            <Link
+              to="/timeline"
               className="inline-flex border border-cream/40 px-7 py-3.5 font-headline text-xs font-semibold tracking-[0.18em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
             >
-              Back to collection
-            </a>
+              Era timeline
+            </Link>
           </Magnetic>
         </div>
       </div>

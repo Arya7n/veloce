@@ -10,6 +10,7 @@ import {
   marques,
   getCarBySlug as lookupCar,
   featuredCar as defaultFeatured,
+  getCarsChronological,
 } from '../data/cars'
 
 const FleetContext = createContext(null)
@@ -63,6 +64,8 @@ export function FleetProvider({ children }) {
     [activeMedia],
   )
 
+  const chronological = useMemo(() => getCarsChronological(), [])
+
   const getCarBySlug = useCallback((slug) => lookupCar(slug), [])
 
   const getCarsByBrand = useCallback(
@@ -73,6 +76,7 @@ export function FleetProvider({ children }) {
   const value = useMemo(
     () => ({
       cars: fleetCars,
+      chronological,
       featuredCar: defaultFeatured,
       marques,
       brands,
@@ -91,6 +95,7 @@ export function FleetProvider({ children }) {
       totalCars: fleetCars.length,
     }),
     [
+      chronological,
       brands,
       brandCounts,
       brandFilter,

@@ -43,6 +43,14 @@ export default function Nav() {
             Garage
           </Link>
         </li>
+        <li>
+          <Link
+            to="/timeline"
+            className="font-headline text-xs font-semibold tracking-[0.2em] text-mist uppercase transition-colors hover:text-accent"
+          >
+            Timeline
+          </Link>
+        </li>
         <li>{sectionLink('#marques', 'Marques')}</li>
         <li>{sectionLink('#performance', 'Performance')}</li>
         <li>{sectionLink('#atelier', 'Atelier')}</li>

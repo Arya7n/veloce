@@ -1,6 +1,7 @@
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { useFleet } from '../context/FleetContext'
 import CarMedia from '../components/CarMedia'
+import CarGallery from '../components/CarGallery'
 import Magnetic from '../components/Magnetic'
 
 export default function CarDetailPage() {
@@ -62,6 +63,17 @@ export default function CarDetailPage() {
         </div>
       </section>
 
+      {car.trivia && (
+        <aside className="border-b border-cream/10 bg-ink-soft px-5 py-8 md:px-10">
+          <p className="font-headline text-[11px] font-semibold tracking-[0.28em] text-accent uppercase">
+            Did you know?
+          </p>
+          <p className="mt-3 max-w-3xl text-lg font-light leading-relaxed text-cream/90 md:text-xl">
+            {car.trivia}
+          </p>
+        </aside>
+      )}
+
       <section className="grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <p className="font-headline text-xs font-semibold tracking-[0.3em] text-accent uppercase">
@@ -86,6 +98,10 @@ export default function CarDetailPage() {
               ))}
             </ul>
           )}
+
+          <div className="mt-14">
+            <CarGallery car={car} />
+          </div>
 
           <div className="mt-14">
             <p className="font-headline text-xs font-semibold tracking-[0.3em] text-accent uppercase">
@@ -119,6 +135,15 @@ export default function CarDetailPage() {
               ))}
             </dl>
           </div>
+
+          <Magnetic className="mt-6">
+            <Link
+              to="/timeline"
+              className="inline-flex font-headline text-xs font-semibold tracking-[0.16em] text-mist uppercase transition-colors hover:text-accent"
+            >
+              See where it sits on the timeline →
+            </Link>
+          </Magnetic>
         </aside>
       </section>
 

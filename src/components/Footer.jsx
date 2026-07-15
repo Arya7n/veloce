@@ -13,12 +13,20 @@ export default function Footer() {
         Multi-marque hypercar showcase · Browse, listen, enjoy · Images & clips
         for illustration · Not affiliated with the marques shown.
       </p>
-      <Link
-        to="/garage"
-        className="font-headline text-xs font-semibold tracking-[0.18em] text-accent uppercase transition-colors hover:text-cream"
-      >
-        Garage →
-      </Link>
+      <div className="flex flex-wrap items-center gap-6">
+        <Link
+          to="/timeline"
+          className="font-headline text-xs font-semibold tracking-[0.18em] text-mist uppercase transition-colors hover:text-accent"
+        >
+          Timeline
+        </Link>
+        <Link
+          to="/garage"
+          className="font-headline text-xs font-semibold tracking-[0.18em] text-accent uppercase transition-colors hover:text-cream"
+        >
+          Garage →
+        </Link>
+      </div>
     </footer>
   )
 }

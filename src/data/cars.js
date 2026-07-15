@@ -4,10 +4,12 @@
  * Every YouTube ID was checked via oEmbed title matching that model.
  */
 
+import { enrichFleet } from './carExtras.js'
+
 const img = (id, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`
 
-export const cars = [
+const rawCars = [
   // ── Pagani (3) ──────────────────────────────────────────
   {
     slug: 'pagani-huayra-bc',
@@ -653,11 +655,14 @@ export const cars = [
   },
 ]
 
+/** Fleet with gallery (2–3 angles) + trivia attached */
+export const cars = enrichFleet(rawCars)
+
 export const featuredCar = cars.find((c) => c.featured) ?? cars[0]
 
 export const heroImage = {
-  src: img('photo-1752959808506-120e61a3ef20', 2400),
-  alt: 'Pagani Utopia hypercar with doors open',
+  src: img('photo-1748800246353-b2bb8bf52433', 2400),
+  alt: 'Pagani Huayra BC hypercar',
 }
 
 export function getCarBySlug(slug) {
@@ -666,6 +671,11 @@ export function getCarBySlug(slug) {
 
 export function getGarageCars() {
   return cars
+}
+
+/** Oldest → newest for the era timeline */
+export function getCarsChronological() {
+  return [...cars].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name))
 }
 
 export const marques = [
