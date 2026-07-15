@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useFleet } from '../context/FleetContext'
 
 function youtubeEmbed(id, autoplay = false) {
   const params = new URLSearchParams({
@@ -10,7 +10,7 @@ function youtubeEmbed(id, autoplay = false) {
 }
 
 export default function CarMedia({ car }) {
-  const [active, setActive] = useState(null)
+  const { playMedia, isMediaPlaying, stopMedia } = useFleet()
 
   const clips = [
     {
@@ -49,16 +49,21 @@ export default function CarMedia({ car }) {
     },
   ]
 
+  const activeClip = clips.find((c) => isMediaPlaying(car.slug, c.key))
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         {clips.map((clip) => {
-          const isOn = active === clip.key
+          if (!clip.id) return null
+          const isOn = isMediaPlaying(car.slug, clip.key)
           return (
             <button
               key={clip.key}
               type="button"
-              onClick={() => setActive(isOn ? null : clip.key)}
+              onClick={() =>
+                isOn ? stopMedia() : playMedia(car.slug, clip.key)
+              }
               className={`group inline-flex items-center gap-3 border px-5 py-3 font-headline text-xs font-semibold tracking-[0.18em] uppercase transition-colors ${
                 isOn
                   ? 'border-accent bg-accent text-ink'
@@ -72,29 +77,26 @@ export default function CarMedia({ car }) {
         })}
       </div>
 
-      {active && (
+      {activeClip && (
         <div className="overflow-hidden border border-cream/10 bg-ink-soft">
           <div className="relative aspect-video w-full">
             <iframe
-              key={active}
-              title={`${car.brand} ${car.name} ${active}`}
-              src={youtubeEmbed(
-                clips.find((c) => c.key === active)?.id,
-                true,
-              )}
+              key={`${car.slug}-${activeClip.key}`}
+              title={`${car.brand} ${car.name} ${activeClip.key}`}
+              src={youtubeEmbed(activeClip.id, true)}
               className="absolute inset-0 h-full w-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
           </div>
           <p className="border-t border-cream/10 px-4 py-3 text-sm font-light text-mist">
-            {clips.find((c) => c.key === active)?.hint}
-            <span className="ml-2 text-mist/60">· illustrative clip</span>
+            {activeClip.hint}
+            <span className="ml-2 text-mist/60">· public clip</span>
           </p>
         </div>
       )}
 
-      {!active && (
+      {!activeClip && (
         <p className="text-sm font-light text-mist/70">
           Hit exhaust note or flyby to load a short clip — turn the volume up.
         </p>

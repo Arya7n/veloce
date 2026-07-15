@@ -1,14 +1,38 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-
-const stats = [
-  { value: 1914, decimals: 0, unit: 'hp', label: 'Peak output (Nevera)' },
-  { value: 1.7, decimals: 1, unit: 's', label: 'Fastest 0–100 (Nevera)' },
-  { value: 15, decimals: 0, unit: '+', label: 'Machines in the garage' },
-]
+import { useFleet } from '../context/FleetContext'
 
 export default function Performance() {
   const ref = useRef(null)
+  const { cars, marques } = useFleet()
+
+  const peakHp = Math.max(
+    ...cars.map((c) => parseInt(String(c.power).replace(/[^\d]/g, ''), 10) || 0),
+  )
+  const fastest = Math.min(
+    ...cars.map((c) => parseFloat(String(c.sprint)) || 99),
+  )
+
+  const stats = [
+    {
+      value: peakHp,
+      decimals: 0,
+      unit: 'hp',
+      label: 'Peak output in the garage',
+    },
+    {
+      value: fastest,
+      decimals: 1,
+      unit: 's',
+      label: 'Fastest 0–100 in the fleet',
+    },
+    {
+      value: cars.length,
+      decimals: 0,
+      unit: '',
+      label: `Machines · ${marques.length} marques`,
+    },
+  ]
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -47,7 +71,7 @@ export default function Performance() {
     }, ref)
 
     return () => ctx.revert()
-  }, [])
+  }, [cars.length])
 
   return (
     <section
@@ -84,9 +108,11 @@ export default function Performance() {
                 <span className="stat-num font-display text-7xl tracking-wide text-accent md:text-8xl">
                   0
                 </span>
-                <span className="font-headline text-2xl font-bold text-cream">
-                  {s.unit}
-                </span>
+                {s.unit ? (
+                  <span className="font-headline text-2xl font-bold text-cream">
+                    {s.unit}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-3 font-headline text-xs tracking-[0.2em] text-mist uppercase">
                 {s.label}

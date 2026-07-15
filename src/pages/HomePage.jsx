@@ -2,15 +2,12 @@ import { useCallback, useLayoutEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Loader from '../components/Loader'
-import CustomCursor from '../components/CustomCursor'
-import Nav from '../components/Nav'
 import Hero from '../components/Hero'
 import Models from '../components/Models'
 import Marques from '../components/Marques'
 import Performance from '../components/Performance'
 import Craft from '../components/Craft'
 import Contact from '../components/Contact'
-import Footer from '../components/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -30,8 +27,6 @@ export default function HomePage() {
   return (
     <>
       {showLoader && <Loader onDone={onLoaderDone} />}
-      <CustomCursor />
-      <Nav />
       <main>
         <Hero ready={ready} />
         <Models />
@@ -40,7 +35,6 @@ export default function HomePage() {
         <Craft />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

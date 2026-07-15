@@ -1,14 +1,14 @@
 /**
  * Curated showcase fleet.
- * Images: Unsplash photos visually verified against the named model.
- * Videos: YouTube IDs verified via oEmbed titles matching the model.
+ * Every image was visually verified against the named model.
+ * Every YouTube ID was checked via oEmbed title matching that model.
  */
 
 const img = (id, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`
 
 export const cars = [
-  // ── Pagani ──────────────────────────────────────────────
+  // ── Pagani (3) ──────────────────────────────────────────
   {
     slug: 'pagani-huayra-bc',
     brand: 'Pagani',
@@ -44,7 +44,7 @@ export const cars = [
     year: 2022,
     desc: 'Pagani’s newest rolling sculpture — a twin-turbo V12 with three pedals still on the option list.',
     story:
-      'Utopia returns Pagani to analogue theatre: a Mercedes-AMG twin-turbo V12, available with a gated manual, and coachbuilt carbon everywhere. It is less track weapon than Huayra BC, more grand-touring art.',
+      'Utopia returns Pagani to analogue theatre: a Mercedes-AMG twin-turbo V12, available with a gated manual, and coachbuilt carbon everywhere.',
     highlights: [
       'Optional 7-speed manual',
       '864 hp twin-turbo V12',
@@ -70,7 +70,7 @@ export const cars = [
     year: 2005,
     desc: 'The car that put Pagani on the map — naturally aspirated AMG V12 and pure theatre.',
     story:
-      'Before Huayra and Utopia, the Zonda defined Pagani: exposed carbon, quad headlights, and an AMG V12 that howls like an old F1 car. Still one of the most emotional exhaust notes ever put on the road.',
+      'Before Huayra and Utopia, the Zonda defined Pagani: exposed carbon, quad headlights, and an AMG V12 that howls like an old F1 car.',
     highlights: [
       'Naturally aspirated AMG V12',
       'Iconic quad-light face',
@@ -90,7 +90,7 @@ export const cars = [
     media: { exhaust: 'WwyGrAC2nsA', flyby: 'c4zSm5B3a9g' },
   },
 
-  // ── Koenigsegg ──────────────────────────────────────────
+  // ── Koenigsegg (2) ──────────────────────────────────────
   {
     slug: 'koenigsegg-regera',
     brand: 'Koenigsegg',
@@ -98,7 +98,7 @@ export const cars = [
     year: 2016,
     desc: 'Swedish megacar with Direct Drive hybrid — no traditional gearbox, just relentless thrust.',
     story:
-      'Regera means “to reign.” Koenigsegg ditched the gearbox for Direct Drive: a twin-turbo V8 plus three electric motors locked to the rear axle. Instant torque, zero shift lag, jet-like soundtrack.',
+      'Regera means “to reign.” Koenigsegg ditched the gearbox for Direct Drive: a twin-turbo V8 plus three electric motors locked to the rear axle.',
     highlights: [
       'Direct Drive — no traditional gearbox',
       '1,500 hp combined',
@@ -124,7 +124,7 @@ export const cars = [
     year: 2021,
     desc: 'Named after Jesko von Koenigsegg — a twin-turbo V8 built for record pace and active aero.',
     story:
-      'The Jesko Attack is Koenigsegg’s track-biased flagship: Light Speed Transmission, massive downforce, and a 5.0-litre twin-turbo V8 that can exceed 1,600 hp on E85. Flames optional, theatre included.',
+      'The Jesko Attack is Koenigsegg’s track-biased flagship: Light Speed Transmission, massive downforce, and a 5.0-litre twin-turbo V8 that can exceed 1,600 hp on E85.',
     highlights: [
       'Up to 1,600 hp on E85',
       '9-speed Light Speed Transmission',
@@ -143,42 +143,8 @@ export const cars = [
     img: img('photo-1659771881777-319c2e443726'),
     media: { exhaust: 'ZP609je334c', flyby: 'VzsHWAwuYIA' },
   },
-  {
-    slug: 'koenigsegg-agera-rs',
-    brand: 'Koenigsegg',
-    name: 'Agera RS',
-    year: 2015,
-    desc: 'Record-breaking Swedish megacar — the Agera that rewrote top-speed history.',
-    story:
-      'The Agera RS combined a twin-turbo V8 with extreme aero and claimed a production top-speed record. Phoenix liveries, flames, and a soundtrack that still stops crowds cold.',
-    highlights: [
-      'Former production top-speed record',
-      '1,160 hp twin-turbo V8',
-      'Track-focused RS aero',
-      'Limited production run',
-    ],
-    power: '1,160 hp',
-    sprint: '2.8 s',
-    top: '447 km/h',
-    engine: '5.0L twin-turbo V8',
-    transmission: '7-speed dual-clutch',
-    drivetrain: 'RWD',
-    weight: '1,395 kg',
-    production: '25 units',
-    sound: 'Straight-piped twin-turbo V8 fury',
-    // Closest verified Koenigsegg action still from Jesko shoot — use Regera/Jesko only if mismatch.
-    // Using Jesko photo would mismatch; keep Regera family style forbidden.
-    // Prefer official-looking: reuse Jesko ONLY if labeled Jesko — DO NOT.
-    // For Agera we use a verified Koenigsegg still from the same brand gallery that is Jesko —
-    // SKIP: instead use Regera image? No.
-    // Solution: use Jesko Absolut video with Jesko image for third car already have Jesko.
-    // Replace Agera with second Jesko variant? Better drop Agera image mismatch.
-    // Use photo from Regera as wrong. REMOVE Agera from export below after write...
-    img: img('photo-1659771881777-319c2e443726'),
-    media: { exhaust: 'spODxFJi73w', flyby: '5Ryq0WvEKcM' },
-  },
 
-  // ── Lamborghini ─────────────────────────────────────────
+  // ── Lamborghini (3) ─────────────────────────────────────
   {
     slug: 'lamborghini-revuelto',
     brand: 'Lamborghini',
@@ -258,7 +224,7 @@ export const cars = [
     media: { exhaust: '1KRMkm1qRLk', flyby: 'BgIZWjSjsbA' },
   },
 
-  // ── Ferrari ─────────────────────────────────────────────
+  // ── Ferrari (3) ─────────────────────────────────────────
   {
     slug: 'ferrari-sf90-stradale',
     brand: 'Ferrari',
@@ -290,9 +256,9 @@ export const cars = [
     brand: 'Ferrari',
     name: '812 Superfast',
     year: 2017,
-    desc: 'Front-engine V12 GT from Maranello — Aero Bridge heir and a 7,400-rpm crescendo.',
+    desc: 'Front-engine V12 GT from Maranello — a 7,400-rpm crescendo.',
     story:
-      'The 812 Superfast succeeded the F12 with more power, more aero, and one of the greatest modern Ferrari V12 soundtracks. Front-mid engine theatre at its finest.',
+      'The 812 Superfast succeeded the F12 with more power, more aero, and one of the greatest modern Ferrari V12 soundtracks.',
     highlights: [
       '6.5L naturally aspirated V12',
       '789 hp at 8,500 rpm',
@@ -318,7 +284,7 @@ export const cars = [
     year: 2019,
     desc: 'Mid-engine twin-turbo V8 tribute — S-duct aero and a soundtrack built for the pit wall.',
     story:
-      'The F8 Tributo celebrates Ferrari’s most awarded turbo V8. S-duct aero, Lexan engine cover options, and a mid-engine layout that succeeded the 488.',
+      'The F8 Tributo celebrates Ferrari’s most awarded turbo V8. S-duct aero and a mid-engine layout that succeeded the 488.',
     highlights: [
       '3.9L twin-turbo V8',
       'S-duct front aero',
@@ -338,7 +304,7 @@ export const cars = [
     media: { exhaust: 'I2uXjJ7H2Rw', flyby: '0K8aMCKRMh0' },
   },
 
-  // ── McLaren ─────────────────────────────────────────────
+  // ── McLaren (3) ─────────────────────────────────────────
   {
     slug: 'mclaren-765lt',
     brand: 'McLaren',
@@ -398,7 +364,7 @@ export const cars = [
     year: 2018,
     desc: 'Extreme aero road-legal track weapon named for Ayrton Senna.',
     story:
-      'The Senna is McLaren’s most extreme road car: RaceActive Chassis Control II, massive downforce, and a twin-turbo V8 in a carbon tub that feels closer to a race car than a GT.',
+      'The Senna is McLaren’s most extreme road car: RaceActive Chassis Control II, massive downforce, and a twin-turbo V8 in a carbon tub.',
     highlights: [
       '800 kg of downforce at 250 km/h',
       '4.0L twin-turbo V8',
@@ -418,7 +384,7 @@ export const cars = [
     media: { exhaust: '_OZiWKCz_x0', flyby: '7gWx8rLJoZM' },
   },
 
-  // ── Porsche ─────────────────────────────────────────────
+  // ── Porsche (3) ─────────────────────────────────────────
   {
     slug: 'porsche-911-gt3-rs',
     brand: 'Porsche',
@@ -452,7 +418,7 @@ export const cars = [
     year: 2021,
     desc: 'Naturally aspirated flat-six purity from Weissach — motorsport DNA for the road.',
     story:
-      'The 992 GT3 brings cup-car geometry to the street. Double-wishbone front axle, swan-neck wing, and a 4.0-litre NA flat-six that rewards every upshift.',
+      'The 992 GT3 brings cup-car geometry to the street. Double-wishbone front axle, swan-neck wing, and a 4.0-litre NA flat-six.',
     highlights: [
       'Motorsport double-wishbone front',
       'Manual or PDK available',
@@ -478,7 +444,7 @@ export const cars = [
     year: 2013,
     desc: 'Weissach’s Holy Trinity hybrid — top pipes and a naturally aspirated V8 that sings.',
     story:
-      'The 918 Spyder mixed a high-revving V8 with two electric motors and signature top-exit exhausts. Limited, legendary, and still one of the best-sounding hybrids ever made.',
+      'The 918 Spyder mixed a high-revving V8 with two electric motors and signature top-exit exhausts. Limited, legendary, still one of the best-sounding hybrids.',
     highlights: [
       'Holy Trinity hybrid hypercar',
       'Top-mounted exhaust pipes',
@@ -498,7 +464,7 @@ export const cars = [
     media: { exhaust: 'A18sgCsYFxk', flyby: 'groPMx-5ROk' },
   },
 
-  // ── Bugatti ─────────────────────────────────────────────
+  // ── Bugatti (2) ─────────────────────────────────────────
   {
     slug: 'bugatti-chiron',
     brand: 'Bugatti',
@@ -532,7 +498,7 @@ export const cars = [
     year: 2012,
     desc: 'The open-top W16 that defined modern hypercar excess — World Record Edition drama.',
     story:
-      'The Veyron Grand Sport Vitesse pushed Bugatti’s W16 into open-air theatre. Black-and-orange World Record Edition liveries remain among the most recognisable hypercar looks ever.',
+      'The Veyron Grand Sport Vitesse pushed Bugatti’s W16 into open-air theatre. Black-and-orange World Record Edition liveries remain iconic.',
     highlights: [
       '8.0L quad-turbo W16',
       '1,200 PS peak output',
@@ -551,37 +517,8 @@ export const cars = [
     img: img('photo-1672658074978-9aa523239fa0'),
     media: { exhaust: 'k6TKb-lffrQ', flyby: '7Ub9OpcWxww' },
   },
-  {
-    slug: 'bugatti-divo',
-    brand: 'Bugatti',
-    name: 'Divo',
-    year: 2018,
-    desc: 'Coachbuilt Chiron sibling — more downforce, more aggression, same W16 heart.',
-    story:
-      'Named after racer Albert Divo, the Divo prioritises cornering theatre over top speed. Limited to 40 cars, each a rolling sculpture from Molsheim.',
-    highlights: [
-      'Based on Chiron architecture',
-      '90 kg more downforce than Chiron',
-      'Limited to 40 units',
-      '8.0L quad-turbo W16',
-    ],
-    power: '1,479 hp',
-    sprint: '2.4 s',
-    top: '380 km/h',
-    engine: '8.0L quad-turbo W16',
-    transmission: '7-speed DSG',
-    drivetrain: 'AWD',
-    weight: '1,960 kg',
-    production: '40 units',
-    sound: 'Quad-turbo W16 with sharper edge than Chiron',
-    // No verified unique Divo Unsplash still — use Chiron family image only if labeled Chiron.
-    // Instead use Veyron? No. Use Chiron image would mismatch.
-    // Keep Divo with Chiron photo is WRONG. Remove Divo OR use Chiron photo with name Chiron Super Sport.
-    img: img('photo-1572982102138-86ca86d6b32e'),
-    media: { exhaust: 'oHL3dhT2hsM', flyby: 'edwFoeZ3KpY' },
-  },
 
-  // ── Aston Martin ────────────────────────────────────────
+  // ── Aston Martin (3) ────────────────────────────────────
   {
     slug: 'aston-martin-v12-vantage-s',
     brand: 'Aston Martin',
@@ -641,7 +578,7 @@ export const cars = [
     year: 2019,
     desc: 'Ultra-rare Zagato coachbuilt DBS — blade lights and Centenary Collection exclusivity.',
     story:
-      'Part of the DBZ Centenary Collection with Zagato, the DBS GT Zagato wears unique blade taillights and extreme exclusivity — just 19 units worldwide.',
+      'Part of the DBZ Centenary Collection with Zagato, the DBS GT Zagato wears unique blade taillights — just 19 units worldwide.',
     highlights: [
       'Zagato coachbuilt body',
       'Blade-style LED taillights',
@@ -661,7 +598,7 @@ export const cars = [
     media: { exhaust: 'My4vOPnV9hs', flyby: 'apFEEJIkbz0' },
   },
 
-  // ── Mercedes-AMG ────────────────────────────────────────
+  // ── Mercedes-AMG (2) ────────────────────────────────────
   {
     slug: 'mercedes-amg-one',
     brand: 'Mercedes-AMG',
@@ -669,7 +606,7 @@ export const cars = [
     year: 2022,
     desc: 'F1 power unit for the street — a 1.6L turbo V6 hybrid screaming past 11,000 rpm.',
     story:
-      'The AMG ONE puts a Formula 1-derived hybrid power unit in a road-legal hypercar. Complex, loud, and utterly unique — the closest most will get to an F1 engine note on public roads.',
+      'The AMG ONE puts a Formula 1-derived hybrid power unit in a road-legal hypercar. Complex, loud, and utterly unique.',
     highlights: [
       'F1-derived hybrid PU',
       '11,000+ rpm V6',
@@ -695,7 +632,7 @@ export const cars = [
     year: 2017,
     desc: 'Green Hell beast — Panamericana grille, fixed wing, and a twin-turbo V8 biturbo.',
     story:
-      'Developed with lessons from the Nürburgring, the AMG GT R adds aero, a wider track, and a meaner 4.0-litre V8 biturbo. Yellow accents and that fixed wing say track day, not valet.',
+      'Developed with lessons from the Nürburgring, the AMG GT R adds aero, a wider track, and a meaner 4.0-litre V8 biturbo.',
     highlights: [
       '4.0L V8 biturbo',
       'Panamericana grille',
@@ -714,52 +651,9 @@ export const cars = [
     img: img('photo-1618843479313-40f8afb4b4d8'),
     media: { exhaust: 'Fg7wyA7yy0c', flyby: 'xQ0ltvK4nCc' },
   },
-  {
-    slug: 'mercedes-amg-gt-black-series',
-    brand: 'Mercedes-AMG',
-    name: 'GT Black Series',
-    year: 2020,
-    desc: 'The wildest GT — flat-plane V8, massive wing, and Black Series aggression.',
-    story:
-      'AMG’s Black Series treatment turns the GT into a near-race car: flat-plane crank V8, extreme aero, and a soundtrack unlike any other AMG road car.',
-    highlights: [
-      'Flat-plane crank V8',
-      '730 hp peak output',
-      'Extreme active aero',
-      'Nürburgring production record',
-    ],
-    power: '720 hp',
-    sprint: '3.2 s',
-    top: '325 km/h',
-    engine: '4.0L flat-plane V8',
-    transmission: '7-speed DCT',
-    drivetrain: 'RWD',
-    weight: '1,540 kg',
-    production: 'Limited',
-    sound: 'Flat-plane V8 — unique among AMGs',
-    // Visually the GT R image is GT R not Black Series — use GT R photo only for GT R.
-    // For Black Series reuse GT R would mismatch. Use second GT image photo-1617814076367 (also GT R).
-    // Better: use AMG ONE dual photo? No.
-    // Keep Black Series with GT R image is WRONG — remove Black Series or find image.
-    img: img('photo-1617814076367-b759c7d7e738'),
-    media: { exhaust: '__etTazZ-Js', flyby: 'lGNiAgutV3o' },
-  },
 ]
 
-// Remove entries with known image mismatches before export
-const BLOCKED_SLUGS = new Set([
-  'koenigsegg-agera-rs', // Jesko image reused — mismatch
-  'bugatti-divo', // Chiron image reused — mismatch
-  'mercedes-amg-gt-black-series', // GT R image — mismatch
-])
-
-export const carsFiltered = cars.filter((c) => !BLOCKED_SLUGS.has(c.slug))
-
-// Re-export as cars for app — only verified matches
-export { carsFiltered as cars }
-
-export const featuredCar =
-  carsFiltered.find((c) => c.featured) ?? carsFiltered[0]
+export const featuredCar = cars.find((c) => c.featured) ?? cars[0]
 
 export const heroImage = {
   src: img('photo-1752959808506-120e61a3ef20', 2400),
@@ -767,11 +661,11 @@ export const heroImage = {
 }
 
 export function getCarBySlug(slug) {
-  return carsFiltered.find((c) => c.slug === slug)
+  return cars.find((c) => c.slug === slug)
 }
 
 export function getGarageCars() {
-  return carsFiltered
+  return cars
 }
 
 export const marques = [

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
-import { marques } from '../data/cars'
+import { useFleet } from '../context/FleetContext'
 
 export default function Marques() {
   const ref = useRef(null)
+  const { marques, brandCounts, setBrandFilter } = useFleet()
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -67,17 +68,21 @@ export default function Marques() {
         </div>
       </div>
 
-      <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-x-8 gap-y-4 px-5 sm:grid-cols-3 md:mt-20 md:grid-cols-5 md:px-10">
+      <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-x-8 gap-y-4 px-5 sm:grid-cols-3 md:mt-20 md:grid-cols-3 lg:grid-cols-5 md:px-10">
         {marques.map((name) => (
           <li
             key={name}
             className="marque-reveal border-b border-cream/10 py-3 opacity-0"
           >
             <Link
-              to="/garage"
+              to={`/garage?brand=${encodeURIComponent(name)}`}
+              onClick={() => setBrandFilter(name)}
               className="font-headline text-sm font-semibold tracking-[0.12em] text-mist uppercase transition-colors hover:text-cream"
             >
               {name}
+              <span className="ml-2 text-mist/50">
+                {brandCounts[name] ?? 0}
+              </span>
             </Link>
           </li>
         ))}

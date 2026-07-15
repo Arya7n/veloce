@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import Magnetic from './Magnetic'
-import { cars, featuredCar } from '../data/cars'
-
-const previewCars = cars.filter((c) => !c.featured).slice(0, 6)
+import { useFleet } from '../context/FleetContext'
 
 export default function Models() {
   const ref = useRef(null)
+  const { cars, featuredCar } = useFleet()
+  const previewCars = cars.filter((c) => !c.featured).slice(0, 6)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
