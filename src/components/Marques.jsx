@@ -1,18 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
-
-const marques = [
-  'Pagani',
-  'Koenigsegg',
-  'Lamborghini',
-  'Ferrari',
-  'McLaren',
-  'Porsche',
-  'Bugatti',
-  'Aston Martin',
-  'Rimac',
-  'Lotus',
-]
+import { marques } from '../data/cars'
 
 export default function Marques() {
   const ref = useRef(null)
@@ -82,9 +71,14 @@ export default function Marques() {
         {marques.map((name) => (
           <li
             key={name}
-            className="marque-reveal border-b border-cream/10 py-3 font-headline text-sm font-semibold tracking-[0.12em] text-mist uppercase opacity-0 transition-colors hover:text-cream"
+            className="marque-reveal border-b border-cream/10 py-3 opacity-0"
           >
-            {name}
+            <Link
+              to="/garage"
+              className="font-headline text-sm font-semibold tracking-[0.12em] text-mist uppercase transition-colors hover:text-cream"
+            >
+              {name}
+            </Link>
           </li>
         ))}
       </ul>

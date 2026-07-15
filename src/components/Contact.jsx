@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import Magnetic from './Magnetic'
 
@@ -57,21 +58,21 @@ export default function Contact() {
 
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-32">
         <h2 className="contact-reveal font-headline text-5xl font-extrabold leading-[1.05] text-cream opacity-0 md:text-7xl">
-          Find your next
+          Still scrolling?
           <br />
-          obsession.
+          Go hear them.
         </h2>
         <p className="contact-reveal mt-5 max-w-md text-base font-light text-mist opacity-0 md:text-lg">
-          Speak with a Veloce specialist about acquisition, trade-in, or a
-          private viewing of our current collection.
+          Open the garage for full dossiers, exhaust notes, and flyby clips.
+          This is a showcase — look around, turn it up, have fun.
         </p>
         <div className="contact-reveal mt-10 flex flex-wrap gap-4 opacity-0">
           <Magnetic>
-            <a
-              href="#"
+            <Link
+              to="/garage"
               className="group inline-flex items-center gap-3 bg-accent px-7 py-3.5 font-headline text-xs font-bold tracking-[0.18em] text-ink uppercase transition-colors hover:bg-cream"
             >
-              Request a viewing
+              Enter the garage
               <svg
                 width="18"
                 height="18"
@@ -88,14 +89,14 @@ export default function Contact() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
           </Magnetic>
           <Magnetic>
             <a
-              href="#"
+              href="#collection"
               className="inline-flex border border-cream/40 px-7 py-3.5 font-headline text-xs font-semibold tracking-[0.18em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
             >
-              Contact atelier
+              Back to collection
             </a>
           </Magnetic>
         </div>

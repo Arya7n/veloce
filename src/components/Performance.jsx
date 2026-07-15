@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 const stats = [
-  { value: 1500, decimals: 0, unit: 'hp', label: 'Peak output (Regera / Chiron)' },
-  { value: 2.4, decimals: 1, unit: 's', label: 'Fastest 0–100 (Chiron)' },
-  { value: 10, decimals: 0, unit: '+', label: 'World marques curated' },
+  { value: 1914, decimals: 0, unit: 'hp', label: 'Peak output (Nevera)' },
+  { value: 1.7, decimals: 1, unit: 's', label: 'Fastest 0–100 (Nevera)' },
+  { value: 15, decimals: 0, unit: '+', label: 'Machines in the garage' },
 ]
 
 export default function Performance() {

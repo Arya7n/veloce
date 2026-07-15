@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import Magnetic from './Magnetic'
 import { heroImage } from '../data/cars'
@@ -110,11 +111,11 @@ export default function Hero({ ready }) {
 
         <div className="hero-cta mt-8 flex flex-wrap items-center gap-4 opacity-0">
           <Magnetic>
-            <a
-              href="#collection"
+            <Link
+              to="/garage"
               className="group inline-flex items-center gap-3 bg-accent px-7 py-3.5 font-headline text-xs font-bold tracking-[0.18em] text-ink uppercase transition-colors hover:bg-cream"
             >
-              View collection
+              Enter the garage
               <svg
                 width="18"
                 height="18"
@@ -131,14 +132,14 @@ export default function Hero({ ready }) {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
           </Magnetic>
           <Magnetic>
             <a
-              href="#marques"
+              href="#collection"
               className="inline-flex border border-cream/35 px-7 py-3.5 font-headline text-xs font-semibold tracking-[0.18em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
             >
-              Explore marques
+              Preview collection
             </a>
           </Magnetic>
         </div>
