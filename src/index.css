@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-body: "Outfit", sans-serif;
+
+  --color-ink: #070707;
+  --color-ink-soft: #111111;
+  --color-steel: #1a1a1a;
+  --color-mist: #a8a29e;
+  --color-cream: #f2eee6;
+  --color-accent: #e8b923;
+  --color-accent-deep: #c49a12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.magnetic {
+  display: inline-flex;
+}
