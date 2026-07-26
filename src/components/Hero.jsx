@@ -6,7 +6,7 @@ import { heroImage } from '../data/cars'
 
 const LETTERS = 'VELOCE'.split('')
 
-export default function Hero({ ready }) {
+export default function Hero({ ready, animate = true }) {
   const sectionRef = useRef(null)
   const imgRef = useRef(null)
 
@@ -14,44 +14,54 @@ export default function Hero({ ready }) {
     if (!ready) return
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      if (!animate) {
+        gsap.set(imgRef.current, { scale: 1.03 })
+        gsap.set('.hero-letter', { y: 0, opacity: 1, rotateX: 0 })
+        gsap.set('.hero-line', { y: 0, opacity: 1 })
+        gsap.set('.hero-cta', { y: 0, opacity: 1 })
+        gsap.set('.hero-scroll', { opacity: 1 })
+      } else {
+        // Soft entrance that mostly finishes under the loader curtain
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      tl.fromTo(
-        imgRef.current,
-        { scale: 1.18, opacity: 0.4 },
-        { scale: 1.05, opacity: 1, duration: 2.2, ease: 'power2.out' },
-      )
-        .fromTo(
-          '.hero-letter',
-          { y: 120, opacity: 0, rotateX: -40 },
-          {
-            y: 0,
-            opacity: 1,
-            rotateX: 0,
-            duration: 0.9,
-            stagger: 0.06,
-            ease: 'power4.out',
-          },
-          0.25,
+        tl.fromTo(
+          imgRef.current,
+          { scale: 1.08 },
+          { scale: 1.03, duration: 1.6, ease: 'power2.out' },
+          0,
         )
-        .fromTo(
-          '.hero-line',
-          { y: 36, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, stagger: 0.12 },
-          0.75,
-        )
-        .fromTo(
-          '.hero-cta',
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7 },
-          0.95,
-        )
-        .fromTo(
-          '.hero-scroll',
-          { opacity: 0 },
-          { opacity: 1, duration: 0.6 },
-          1.2,
-        )
+          .fromTo(
+            '.hero-letter',
+            { y: 48, opacity: 0, rotateX: -18 },
+            {
+              y: 0,
+              opacity: 1,
+              rotateX: 0,
+              duration: 0.7,
+              stagger: 0.04,
+              ease: 'power3.out',
+            },
+            0.05,
+          )
+          .fromTo(
+            '.hero-line',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55, stagger: 0.08 },
+            0.35,
+          )
+          .fromTo(
+            '.hero-cta',
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5 },
+            0.5,
+          )
+          .fromTo(
+            '.hero-scroll',
+            { opacity: 0 },
+            { opacity: 1, duration: 0.45 },
+            0.65,
+          )
+      }
 
       gsap.to(imgRef.current, {
         yPercent: 18,
@@ -66,7 +76,7 @@ export default function Hero({ ready }) {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [ready])
+  }, [ready, animate])
 
   return (
     <section
@@ -79,7 +89,7 @@ export default function Hero({ ready }) {
           ref={imgRef}
           src={heroImage.src}
           alt={heroImage.alt}
-          className="h-full w-full object-cover will-change-transform"
+          className="h-full w-full scale-[1.08] object-cover will-change-transform"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,7,0.35)_0%,rgba(7,7,7,0.15)_35%,rgba(7,7,7,0.75)_75%,rgba(7,7,7,0.95)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(232,185,35,0.12),transparent_50%)]" />
@@ -94,22 +104,28 @@ export default function Hero({ ready }) {
           {LETTERS.map((letter, i) => (
             <span
               key={`${letter}-${i}`}
-              className="hero-letter inline-block origin-bottom opacity-0"
+              className={`hero-letter inline-block origin-bottom ${animate ? 'opacity-0' : ''}`}
             >
               {letter}
             </span>
           ))}
         </h1>
 
-        <p className="hero-line mt-4 max-w-xl font-headline text-2xl font-semibold tracking-tight text-cream opacity-0 md:text-3xl">
+        <p
+          className={`hero-line mt-4 max-w-xl font-headline text-2xl font-semibold tracking-tight text-cream md:text-3xl ${animate ? 'opacity-0' : ''}`}
+        >
           The world&apos;s rarest machines. One roof.
         </p>
-        <p className="hero-line mt-3 max-w-lg text-base font-light text-mist opacity-0 md:text-lg">
+        <p
+          className={`hero-line mt-3 max-w-lg text-base font-light text-mist md:text-lg ${animate ? 'opacity-0' : ''}`}
+        >
           From Pagani to Koenigsegg, Ferrari to McLaren — curated hypercars for
           those who collect the extraordinary.
         </p>
 
-        <div className="hero-cta mt-8 flex flex-wrap items-center gap-4 opacity-0">
+        <div
+          className={`hero-cta mt-8 flex flex-wrap items-center gap-4 ${animate ? 'opacity-0' : ''}`}
+        >
           <Magnetic>
             <Link
               to="/garage"
@@ -145,7 +161,9 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      <div className="hero-scroll absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 opacity-0 md:flex">
+      <div
+        className={`hero-scroll absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex ${animate ? 'opacity-0' : ''}`}
+      >
         <span className="font-headline text-[10px] tracking-[0.3em] text-mist uppercase">
           Scroll
         </span>

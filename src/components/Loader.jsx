@@ -1,18 +1,46 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { heroImage } from '../data/cars'
 
-export default function Loader({ onDone }) {
+function preloadHero() {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve()
+    img.onerror = () => resolve()
+    img.src = heroImage.src
+    // Don't block forever if the cache already has it
+    if (img.complete) resolve()
+  })
+}
+
+export default function Loader({ onExitStart, onDone }) {
   const rootRef = useRef(null)
   const barRef = useRef(null)
+  const doneRef = useRef(false)
 
   useEffect(() => {
+    const root = rootRef.current
+    if (!root) return undefined
+
+    let cancelled = false
     const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.to(rootRef.current, {
+      onComplete: async () => {
+        if (cancelled || doneRef.current) return
+        await preloadHero()
+        if (cancelled || doneRef.current) return
+
+        // Start hero under the curtain so the reveal is continuous
+        onExitStart?.()
+
+        gsap.to(root, {
           yPercent: -100,
-          duration: 0.9,
-          ease: 'power4.inOut',
-          onComplete: onDone,
+          duration: 1.05,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            if (cancelled || doneRef.current) return
+            doneRef.current = true
+            onDone?.()
+          },
         })
       },
     })
@@ -20,14 +48,20 @@ export default function Loader({ onDone }) {
     tl.fromTo(
       barRef.current,
       { scaleX: 0 },
-      { scaleX: 1, duration: 1.4, ease: 'power2.inOut' },
+      { scaleX: 1, duration: 1.15, ease: 'power2.inOut' },
     ).fromTo(
       '.loader-brand',
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
+      { y: 28, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
       0,
     )
-  }, [onDone])
+
+    return () => {
+      cancelled = true
+      tl.kill()
+      gsap.killTweensOf(root)
+    }
+  }, [onExitStart, onDone])
 
   return (
     <div

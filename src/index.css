@@ -51,3 +51,20 @@ a {
 .magnetic {
   display: inline-flex;
 }
+
+/* Soft nav fade so it doesn't pop in when the loader curtain lifts */
+html[data-intro='loading'] {
+  overflow: hidden;
+}
+
+html[data-intro='loading'] nav,
+html[data-intro='revealing'] nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-intro='done'] nav {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.55s ease;
+}
