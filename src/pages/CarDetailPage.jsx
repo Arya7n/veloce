@@ -5,7 +5,7 @@ import CarGallery from '../components/CarGallery'
 import Magnetic from '../components/Magnetic'
 
 export default function CarDetailPage() {
-  const { slug } = useParams()
+  const { slug } = useParams() 
   const { getCarBySlug, cars } = useFleet()
   const car = getCarBySlug(slug)
 
